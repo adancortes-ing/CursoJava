@@ -7,14 +7,24 @@ public class UsoEmpleado {
 
     public static void main(String[] args) {
 
-        String nombreNuevo = JOptionPane.showInputDialog("Ingresa el nombre");
-        double sueldoNuevo = Double.parseDouble(JOptionPane.showInputDialog("Ingresa el sueldo"));
+        Empleado[] misEmpleados = new Empleado[4];
 
-        Empleado empleado1 = new Empleado(nombreNuevo, sueldoNuevo, 2026, 3, 10);
+        misEmpleados[0] = new Empleado("Adan Cortes", 3250, 2010, 3, 10);
+        misEmpleados[1] = new Empleado("Fernando Bastian", 3640, 2007, 6, 15);
+        misEmpleados[2] = new Empleado("Veronica Rubio", 4630, 2005, 12, 25);
+        misEmpleados[3] = new Empleado("Sofia Isabela", 2460, 2008, 5, 14);
 
-        System.out.println("El nuevo empleado es: " + empleado1.getNombre());
-        System.out.println("Con un sueldo de: $" + empleado1.getSueldo());
-        System.out.println("Ingreso el dia: " + empleado1.getFechaAlta());
+        for (Empleado e:misEmpleados) {
+            System.out.print("Nombre de empleado: " + e.getNombre());
+            System.out.println(", su sueldo inicial es: $" + e.getSueldo());
+            e.subirSueldo(6);
+        }
+        
+        System.out.println("\nDespues de aumentar un 6% su sueldo, los datos quedan asi:");
+        for (Empleado e:misEmpleados) {
+            System.out.print("Nombre de empleado: " + e.getNombre());
+            System.out.println(", su nuevo sueldo es: $" + e.getSueldo());
+        }
 
     }
 
@@ -26,7 +36,7 @@ class Empleado {
     private double sueldo;
     private Date fechaAlta;
 
-    public Empleado(String nombre, double sueldo, int anio, int mes, int dia) {
+    protected Empleado(String nombre, double sueldo, int anio, int mes, int dia) {
 
         this.nombre = nombre;
         this.sueldo = sueldo;
@@ -35,6 +45,12 @@ class Empleado {
 
         this.fechaAlta = fecha.getTime();
 
+    }
+
+    public void subirSueldo(double porcentaje) {
+        double aumento = sueldo * porcentaje / 100;
+
+        sueldo += aumento;
     }
 
     public String getNombre() {

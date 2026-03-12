@@ -1,4 +1,4 @@
-package com.cursojava;
+package com.cursojava.poo;
 
 public class Coche {
 

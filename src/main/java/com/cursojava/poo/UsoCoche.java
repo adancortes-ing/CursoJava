@@ -1,6 +1,8 @@
-package com.cursojava;
+package com.cursojava.poo;
 
-public class PrimerosPasosPOO {
+import com.cursojava.poo.Coche;
+
+public class UsoCoche {
     
     public static void main(String[] args) {
         
