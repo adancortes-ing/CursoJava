@@ -7,21 +7,24 @@ public class UsoEmpleado {
 
     public static void main(String[] args) {
 
-        Empleado[] misEmpleados = new Empleado[4];
+        Empleado[] misEmpleados = {
+            new Empleado("Pedro"),
+            new Empleado("Daniel"),
+            new Empleado("Adan Cortes", 3250, 2010, 3, 10),
+            new Empleado("Fernando Bastian", 3640, 2007, 6, 15),
+            new Empleado("Veronica Rubio", 4630, 2005, 12, 25),
+            new Empleado("Sofia Isabela", 2460, 2008, 5, 14),
+            new Empleado("Juan Diaz")};
 
-        misEmpleados[0] = new Empleado("Adan Cortes", 3250, 2010, 3, 10);
-        misEmpleados[1] = new Empleado("Fernando Bastian", 3640, 2007, 6, 15);
-        misEmpleados[2] = new Empleado("Veronica Rubio", 4630, 2005, 12, 25);
-        misEmpleados[3] = new Empleado("Sofia Isabela", 2460, 2008, 5, 14);
-
-        for (Empleado e:misEmpleados) {
+        for (Empleado e : misEmpleados) {
             System.out.print("Nombre de empleado: " + e.getNombre());
             System.out.println(", su sueldo inicial es: $" + e.getSueldo());
             e.subirSueldo(6);
         }
-        
-        System.out.println("\nDespues de aumentar un 6% su sueldo, los datos quedan asi:");
-        for (Empleado e:misEmpleados) {
+
+        System.out.println(
+                "\nDespues de aumentar un 6% su sueldo, los datos quedan asi:");
+        for (Empleado e : misEmpleados) {
             System.out.print("Nombre de empleado: " + e.getNombre());
             System.out.println(", su nuevo sueldo es: $" + e.getSueldo());
         }
@@ -45,6 +48,11 @@ class Empleado {
 
         this.fechaAlta = fecha.getTime();
 
+    }
+
+    protected Empleado(String nombre) {
+        this.nombre = nombre;
+        sueldo = 30000;
     }
 
     public void subirSueldo(double porcentaje) {
