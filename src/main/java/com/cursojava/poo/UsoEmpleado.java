@@ -1,7 +1,6 @@
 package com.cursojava.poo;
 
 import java.util.*;
-import javax.swing.JOptionPane;
 
 public class UsoEmpleado {
 
@@ -14,7 +13,8 @@ public class UsoEmpleado {
             new Empleado("Fernando Bastian", 3640, 2007, 6, 15),
             new Empleado("Veronica Rubio", 4630, 2005, 12, 25),
             new Empleado("Sofia Isabela", 2460, 2008, 5, 14),
-            new Empleado("Juan Diaz")};
+            new Empleado("Juan Diaz"),
+            new Jefatura("Ramon Diaz", 5200, 2002, 4, 12)};
 
         for (Empleado e : misEmpleados) {
             System.out.print("Nombre de empleado: " + e.getNombre());
@@ -36,7 +36,7 @@ public class UsoEmpleado {
 class Empleado {
 
     private String nombre;
-    private double sueldo;
+    protected double sueldo;
     private Date fechaAlta;
 
     protected Empleado(String nombre, double sueldo, int anio, int mes, int dia) {
@@ -83,6 +83,22 @@ class Empleado {
 
     public void setFechaAlta(Date fechaAlta) {
         this.fechaAlta = fechaAlta;
+    }
+
+}
+
+class Jefatura extends Empleado {
+
+    public Jefatura(String nombre, double sueldo, int anio, int mes, int dia) {
+        super(nombre, sueldo, anio, mes, dia);
+    }
+
+    public Jefatura(String nombre) {
+        super(nombre);
+    }
+    
+        public double getSueldo() {
+        return sueldo+5000;
     }
 
 }
